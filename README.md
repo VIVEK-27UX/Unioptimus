@@ -1,84 +1,39 @@
-🚀 UniOptimus | Smart Campus Engine
-UniOptimus is a full-stack algorithmic optimization framework designed to simulate and solve real-world campus management problems. By bridging a lightning-fast C++ computational engine with a modern web interface via a Python Flask API, this project demonstrates the practical application of advanced Data Structures and Algorithms (DSA) in a full-stack environment.
+# UniOptimus
 
-🧠 Core Architecture
-The project utilizes a 3-tier architecture to separate the user interface, the API routing, and the heavy computational logic:
+UniOptimus is a campus simulator built with C++17, Flask and JavaScript. It shows how the choice of algorithm changes with the question you ask about a campus.
 
-Frontend (UI): Vanilla HTML5, CSS3, and JavaScript using the fetch API for asynchronous, non-blocking requests.
+| Question | Approach | Source |
+| --- | --- | --- |
+| What's the shortest route between two buildings? | Dijkstra's algorithm on a weighted graph | [Navigation](navigation.h) |
+| What's the cheapest way to connect all the buildings? | Kruskal's minimum spanning tree with disjoint sets | [Network](network.h) |
+| How many activities fit in a day without overlapping? | Greedy selection by earliest finish time | [Scheduler](scheduler.h) |
+| How can students be sorted and found by ID? | Merge sort, binary search and hash maps | [Registry](student_registry.h) |
 
-Backend (Bridge): Python 3 with Flask and CORS. Acts as a lightweight microservice that captures web traffic and pipes it into the compiled C++ executable using the subprocess module.
+## How a request works
 
-Computational Engine: Modular C++17. Handles all heavy lifting, memory management, file I/O, and graph traversal.
+The [browser client](script.js) sends a request to [Flask](server.py) on port 5000. Flask starts the [C++ program](main.cpp), passes input through standard input and returns the result to the browser. The student registry stores records in `records.dat`.
 
-⚙️ Modules & Algorithms Implemented
-1. 📘 Student Registry (Dynamic Search & Sort)
-A persistent database system utilizing binary file handling (records.dat).
+## Run locally on Windows
 
-Algorithms: Custom Merge Sort, Binary Search, Hash Mapping.
+Install Python 3 and a C++17 compiler such as MinGW-w64 with `g++` on your PATH. Run these commands in PowerShell.
 
-Logic: Dynamically switches between Binary Search (O(logn)) for smaller datasets and Hash Maps (O(1)) for larger datasets based on a calculated threshold.
+```powershell
+git clone https://github.com/VIVEK-27UX/Unioptimus.git
+cd Unioptimus
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install flask flask-cors
+g++ -std=c++17 main.cpp -o a.exe
+.\.venv\Scripts\python.exe server.py
+```
 
-2. 🗺️ Campus Navigation (Shortest Path)
-A routing system to find the quickest path between campus buildings.
+Keep that terminal open. Flask expects `./a.exe` in its working directory. In a second terminal, open the same project folder and serve the frontend.
 
-Data Structure: Adjacency List (Weighted Graph).
+```powershell
+python -m http.server 5500 --bind 127.0.0.1
+```
 
-Algorithm: Dijkstra’s Algorithm using a Min-Priority Queue.
+Open [the campus simulator](http://127.0.0.1:5500/index.html). Try a route between two buildings, then compare the result with the network module's plan for connecting the whole campus.
 
-Logic: Calculates the lowest-cost path and reconstructs the route array backwards using a parent-tracking map.
+## Author
 
-3. 📅 Task Scheduler (Activity Selection)
-A productivity engine to maximize the number of non-overlapping tasks a student or administrator can complete in a day.
-
-Algorithm: Greedy Algorithm (Activity Selection).
-
-Logic: Sorts tasks by earliest finish time and greedily selects the maximum number of compatible activities.
-
-4. 🌐 Infrastructure Optimization (Network Backbone)
-A cost-calculation tool to lay down the cheapest possible fiber-optic or electrical network connecting all campus buildings.
-
-Algorithm: Kruskal's Algorithm (Minimum Spanning Tree).
-
-Data Structure: Disjoint Set Union (DSU) with Path Compression.
-
-Logic: Sorts all potential cabling routes by cost and unites isolated network nodes while detecting and rejecting redundant cycles.
-
-💻 Tech Stack
-C++ (Core Engine, g++ compiler)
-
-Python 3 (Flask, Flask-CORS)
-
-HTML/CSS/JS (Frontend UI)
-
-🚀 Installation & Setup
-Prerequisites
-C++ Compiler (MinGW / GCC)
-
-Python 3.x
-
-VS Code with the "Live Server" extension (recommended)
-
-Step 1: Install Python Dependencies
-Open your terminal and install the required Flask libraries:
-
-Bash
-pip install flask flask-cors
-Step 2: Compile the Engine
-Compile the modular C++ files into a single executable. In your project directory, run:
-
-Bash
-g++ main.cpp -o a.exe
-Step 3: Start the Backend Bridge
-Launch the Python Flask server to listen for frontend requests:
-
-Bash
-python server.py
-(Leave this terminal running!)
-
-Step 4: Launch the Frontend
-Open index.html in your browser. If using VS Code, click "Go Live" to start the Live Server on port 5500.
-
-👨‍💻 Author
-Vivek Mainali
-B.Tech Computer Science and Engineering
-Graphic Era Deemed to be University
+[Vivek Mainali](https://github.com/VIVEK-27UX) · B.Tech Computer Science and Engineering, Graphic Era Deemed to be University
